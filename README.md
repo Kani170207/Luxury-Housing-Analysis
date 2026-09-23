@@ -1,206 +1,136 @@
-Luxury Housing Analysis — End-to-End Data Project
+# Luxury Housing Sales Analysis
 
-This project performs a complete data engineering + analytics + visualization pipeline for luxury housing projects in Bangalore.
-It includes MySQL database creation, Python-based data cleaning, and Power BI dashboards to extract insights such as pricing trends, demand factors, and market hotspots.
+## Project Overview
+A data analytics project for analyzing luxury residential housing sales using:
 
-📌 Project Overview
+- Python / Pandas for data cleaning and feature engineering
+- MySQL for database storage and SQL analysis
+- Power BI for dashboarding and business insights
+- CSV for raw and cleaned data
+- GitHub for project version control
 
-The goal of this project is to analyze luxury housing trends in Bangalore by:
+## Workflow
 
-Storing raw housing data inside a MySQL database
+Raw CSV
+→ Python Cleaning & Feature Engineering
+→ Clean CSV
+→ MySQL Database
+→ SQL Analysis
+→ Power BI Dashboard
+→ Business Insights
 
-Cleaning & transforming the data using Python + Pandas
+## Folder Structure
 
-Building interactive dashboards using Power BI
-
-Discovering patterns in price, unit size, buyer behavior, and locality quality
-
-This is a complete real-world analytics workflow suitable for portfolios and interviews.
-
-🗂️ Project Architecture
-Data Source (CSV)
-        ↓
-MySQL Database (housing_db)
-        ↓
-Python + Pandas (Cleaning, Processing)
-        ↓
-Clean Table → luxury_housing_clean
-        ↓
-Power BI Dashboard (Interactive Visuals)
-
-📁 Repository Structure
-Luxury-Housing-Analysis/
+```text
+Luxury_Housing_Analysis/
 │
 ├── data/
-│   └── luxury_housing.csv             # Raw dataset
+│   ├── raw_luxury_housing.csv
+│   └── clean_luxury_housing.csv
+│
+├── python/
+│   └── data_cleaning_eda.py
 │
 ├── sql/
-│   └── housing_db.sql                 # MySQL table creation script
+│   ├── database_setup.sql
+│   ├── exploratory_analysis.sql
+│   └── advanced_analysis.sql
 │
-├── notebooks/
-│   └── Data_Cleaning.ipynb            # Python cleaning & EDA notebook
-│
-├── dashboard/
-│   └── Luxury_Housing_Report.pbix     # Power BI dashboard
-│
-├── README.md                          # Project documentation
-└── .gitignore
-
-🛢️ MySQL Database Design
-
-The main table used is:
-
-luxury_housing
-
-Property_ID
-
-Micro_Market
-
-Project_Name
-
-Developer_Name
-
-Unit_Size_Sqft
-
-Configuration
-
-Ticket_Price_Cr
-
-Transaction_Type
-
-Buyer_Type
-
-Purchase_Quarter
-
-Connectivity_Score
-
-Amenity_Score
-
-Possession_Status
-
-Sales_Channel
-
-NRI_Buyer
-
-Locality_Infra_Score
-
-Avg_Traffic_Time_Min
-
-Buyer_Comments
-
-Price_per_Sqft (derived feature)
-
-🧹 Data Cleaning & Feature Engineering (Python)
-
-Performed using Pandas, SQLAlchemy, and PyMySQL.
-
-Key steps:
-
-✔ Handled missing values
-✔ Converted Unit_Size_Sqft and Ticket_Price_Cr to numeric
-✔ Created new metric:
-
-Price_per_Sqft = (Ticket_Price_Cr * 10000000) / Unit_Size_Sqft
-
-
-✔ Removed duplicates
-✔ Exported cleaned data back to MySQL
-
-📊 Power BI Dashboards
-
-The following dashboards were created:
-
-1️⃣ Price Analysis Dashboard
-
-Avg price per sqft by locality
-
-Highest-priced micro-markets
-
-Developer-wise pricing trends
-
-2️⃣ Demand & Buyer Insights
-
-Buyer type distribution
-
-Booking trend by quarter
-
-NRI vs Domestic buyer comparison
-
-3️⃣ Geographical Insights (Map)
-
-Where luxury projects are concentrated
-
-Locality infrastructure score mapped on regions
-
-4️⃣ Unit Size vs Price Scatter Plot
-
-Correlation between unit size and price.
-
-🔍 Key Insights
-
-📌 Most luxury projects are concentrated in:
-
-Whitefield
-
-Koramangala
-
-Indiranagar
-
-Sarjapur Road
-
-📌 Locality infrastructure score strongly affects price
-📌 Unit size has a positive correlation with ticket price
-📌 NRI buyers prefer high-scoring micro-markets
-📌 Top developers consistently show premium pricing
-
-🚀 How to Run This Project
-1. Clone the repository
-git clone https://github.com/Kani170207/Luxury-Housing-Analysis.git
-
-2. Import MySQL schema
-
-Run:
-
-SOURCE sql/housing_db.sql;
-
-3. Run the Jupyter notebook
-   
-jupyter notebook
-
-5. Open Power BI file
-
-Open Luxury_Housing_Report.pbix in Power BI Desktop.
-
-🔧 Tools & Technologies
-
-Python (Pandas, SQLAlchemy, PyMySQL)
-
-MySQL Workbench + Server
-
-Power BI
-
-Jupyter Notebook
-
-Git & GitHub
-
-📈 Future Enhancements
-
-Predict housing prices using Machine Learning
-
-Add geospatial boundary polygons for accurate mapping
-
-Automate ETL using Airflow
-
-Deploy dashboard online using Power BI Service
-
-🤝 Contributing
-
-Pull requests are welcome!
-If you want to add features or improve analysis, feel free to contribute.
-
-📬 Contact
-
-Author: Kanish
-GitHub: https://github.com/Kani170207
-
-Feel free to reach out for collaboration or suggestions!
+├── README.md
+└── requirements.txt
+```
+
+## Database
+
+Database: `housing_db`
+
+Table: `luxury_housing`
+
+The table contains 21 analytical fields:
+
+1. Property_ID
+2. Micro_Market
+3. Project_Name
+4. Developer_Name
+5. Unit_Size_Sqft
+6. Configuration
+7. Ticket_Price_Cr
+8. Transaction_Type
+9. Buyer_Type
+10. Purchase_Quarter
+11. Connectivity_Score
+12. Amenity_Score
+13. Possession_Status
+14. Sales_Channel
+15. NRI_Buyer
+16. Locality_Infra_Score
+17. Avg_Traffic_Time_Min
+18. Buyer_Comments
+19. Quarter_Number
+20. Booking_Flag
+21. Price_per_Sqft
+
+## Python Steps
+
+The Python script:
+
+- loads the raw CSV
+- standardizes column names
+- removes extra spaces
+- converts numeric fields
+- handles missing values
+- converts NRI and booking indicators into 0/1
+- removes duplicate properties
+- calculates `Price_per_Sqft`
+- exports `clean_luxury_housing.csv`
+
+### Price per Sqft Formula
+
+```text
+Price_per_Sqft =
+Ticket_Price_Cr × 10,000,000 / Unit_Size_Sqft
+```
+
+## MySQL Steps
+
+1. Open MySQL Workbench.
+2. Run `sql/database_setup.sql`.
+3. Run the Python cleaning script.
+4. Import `clean_luxury_housing.csv` into `housing_db.luxury_housing`.
+5. Run `sql/exploratory_analysis.sql`.
+6. Run `sql/advanced_analysis.sql`.
+7. Connect MySQL to Power BI.
+
+## Power BI Dashboard Ideas
+
+### KPI Cards
+- Total Properties
+- Total Bookings
+- Booking Rate
+- Average Ticket Price
+- Average Price per Sqft
+- Booked Sales Value
+
+### Visuals
+- Bookings by Micro-Market
+- Booking Rate by Developer
+- Quarterly Booking Trend
+- Buyer Type Distribution
+- Price Band vs Booking Rate
+- Sales Channel Performance
+- Average Price per Sqft by Micro-Market
+- Connectivity vs Booking Rate
+- Amenity Score vs Booking Rate
+
+## Main Business Questions
+
+- Which micro-markets have the highest booking activity?
+- Which developers have the highest booking volume?
+- How does ticket price vary across micro-markets?
+- Which buyer types contribute most to bookings?
+- How does price per sqft differ across locations?
+- Does higher connectivity correspond with higher booking rates?
+- Does amenity score relate to booking performance?
+- Which sales channels have stronger booking rates?
+- Which configuration types have higher demand?
+- What is the quarterly trend in bookings and booked value?
